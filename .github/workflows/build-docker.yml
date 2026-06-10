@@ -1,0 +1,26 @@
+name: Build and Dockerize Backend
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-test-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        working-directory: backend
+        run: npm install
+      - name: Run tests
+        working-directory: backend
+        run: npm test
+      - name: Build Docker image
+        run: docker build -t student-help-desk:latest ./backend

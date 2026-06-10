@@ -1,0 +1,20 @@
+Steps to reproduce the CI/CD demo
+
+1. Open the GitHub repository.
+2. Show the two workflow files inside .github/workflows:
+   - build-docker.yml
+   - code-quality.yml
+3. Open the Actions tab and show a successful workflow run.
+4. Clone the repository locally.
+5. Run the backend locally:
+   cd backend
+   npm install
+   npm start
+6. Test the root endpoint:
+   http://localhost:5000
+7. Build the Docker image:
+   docker build -t student-help-desk ./backend
+8. Run the Docker container:
+   docker run -p 5000:5000 student-help-desk
+9. Open http://localhost:5000 again and show that the application is running inside Docker.
+10. Explain that the functional workflow builds/tests/dockerizes the app, while the non-functional workflow checks code quality.
